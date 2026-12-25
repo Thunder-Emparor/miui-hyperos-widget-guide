@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Minimal 2x1 MAML widget: a clock pill that opens the Clock app on tap.
+  Design space is 440x140. #x / #y scale the design to the real cell;
+  #u is the smaller scale, used for square elements so they never stretch.
+  Add your own bg_pill.png (a rounded-rectangle / stadium image) beside
+  this manifest inside the widget_2x1 zip, or remove the Image element.
+-->
+<Widget version="2" screenWidth="1080" frameRate="0"
+        useVariableUpdater="DateTime.Minute,DateTime.Hour"
+        disableCutRoundCorner="false" useHardwareCanvas="false"
+        cornerCutType="rounded_rect" resDensity="480">
+    <Var name="x" expression="#view_width/440" persist="true"/>
+    <Var name="y" expression="#view_height/140" persist="true"/>
+    <Var name="u" expression="min(#view_width/440,#view_height/140)" persist="true"/>
+
+    <Image src="bg_pill.png" x="#x*6" y="#y*4" w="#x*428" h="#y*132"/>
+    <Text color="#9e9ea6" size="16" bold="true" x="#x*44" y="#view_height/2-#u*34"
+          alignV="center" textExp="'CLOCK'"/>
+    <Text color="#ffffff" size="56" bold="true" x="#x*44" y="#view_height/2+#u*18"
+          alignV="center"
+          textExp="ifelse(lt(#hour12,10),'0','')+#hour12+':'+ifelse(lt(#minute,10),'0','')+#minute"/>
+
+    <Button x="0" y="0" w="#view_width" h="#view_height">
+        <Triggers>
+            <Trigger action="up">
+                <IntentCommand action="android.intent.action.MAIN"
+                               package="com.android.deskclock"/>
+            </Trigger>
+        </Triggers>
+    </Button>
+</Widget>

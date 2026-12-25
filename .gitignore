@@ -1,0 +1,8 @@
+# Never commit a personal launcher backup: it contains your home-screen
+# layout, installed-app information and launcher settings.
+*.zip
+*.bak
+descript.xml
+AllBackup/
+backups/
+__pycache__/

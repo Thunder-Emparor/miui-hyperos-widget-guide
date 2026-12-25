@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<theme>
+<version><![CDATA[100]]></version>
+<uiVersion>12</uiVersion>
+<author><![CDATA[Your Name]]></author>
+<designer><![CDATA[Your Name]]></designer>
+<title><![CDATA[Hello Clock 2x1]]></title>
+<description><![CDATA[A minimal 2x1 clock pill]]></description>
+<typeTag>theme_clock</typeTag>
+<frame>0</frame>
+<editable>false</editable>
+<customEditLink>false</customEditLink>
+<resourceType>widgets</resourceType>
+</theme>
